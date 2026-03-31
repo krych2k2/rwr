@@ -30,3 +30,8 @@ mesh = SubResource("BoxMesh_ksf7n")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2096509752]
 editor_description = "Enter VR
 "
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=811678309]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Enter VR"
