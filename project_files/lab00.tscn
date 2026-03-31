@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dncaw40ek6ur4"]
+
+[ext_resource type="Script" uid="uid://d36f24gntodcn" path="res://lab_00.gd" id="1_ksf7n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hmc45"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ksf7n"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Node3D" type="Node3D" unique_id=1084924279]
+script = ExtResource("1_ksf7n")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=604162845]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=252180092]
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=1314906719]
+tracker = &"left_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController" unique_id=500199807]
+mesh = SubResource("BoxMesh_hmc45")
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=851567819]
+tracker = &"right_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController" unique_id=502401200]
+mesh = SubResource("BoxMesh_ksf7n")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2096509752]
+editor_description = "Enter VR
+"
