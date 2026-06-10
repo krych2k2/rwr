@@ -8,6 +8,21 @@ size = Vector3(0.1, 0.1, 0.1)
 [sub_resource type="BoxMesh" id="BoxMesh_ksf7n"]
 size = Vector3(0.1, 0.1, 0.1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ksf7n"]
+albedo_color = Color(0.25490198, 0.2627451, 0.5058824, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aqq0n"]
+material = SubResource("StandardMaterial3D_ksf7n")
+size = Vector2(10, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f1h4b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rokml"]
+albedo_color = Color(0.5137255, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_comrt"]
+albedo_color = Color(1, 1, 0.011764706, 1)
+
 [node name="Node3D" type="Node3D" unique_id=1084924279]
 script = ExtResource("1_ksf7n")
 
@@ -35,3 +50,20 @@ editor_description = "Enter VR
 offset_right = 8.0
 offset_bottom = 8.0
 text = "Enter VR"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1916876171]
+transform = Transform3D(0.7965299, 0.5904952, 0.12982878, 0, -0.21473531, 0.9766723, 0.6045991, -0.7779487, -0.1710431, 0, 0, 0)
+light_energy = 0.208
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=293914221]
+mesh = SubResource("PlaneMesh_aqq0n")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=669443375]
+transform = Transform3D(0.9925539, -0.023684593, 0.11948046, 0.037689526, 0.9924926, -0.11635441, -0.11582768, 0.11999115, 0.98599494, 1.4914991, 0.61750925, -2.3088753)
+mesh = SubResource("BoxMesh_f1h4b")
+surface_material_override/0 = SubResource("StandardMaterial3D_rokml")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1443268335]
+transform = Transform3D(0.9216155, 0.00977727, 0.38798082, 0.077423744, 0.9749571, -0.20848277, -0.38030288, 0.22217983, 0.8977784, -1.1439036, 0.455243, -3.1967835)
+mesh = SubResource("BoxMesh_f1h4b")
+surface_material_override/0 = SubResource("StandardMaterial3D_comrt")
